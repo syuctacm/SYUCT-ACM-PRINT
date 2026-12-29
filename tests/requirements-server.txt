@@ -1,0 +1,4 @@
+-r ../server/requirements.txt
+pytest==9.2.0
+coverage==7.16.2
+reportlab==5.0.1

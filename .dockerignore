@@ -1,0 +1,12 @@
+*
+!server
+server/*
+!server/*.py
+!server/schema.sql
+!server/requirements.txt
+!deploy
+deploy/*
+!deploy/Dockerfile
+!wheels
+!wheels/*.whl
+!wheels/README.md

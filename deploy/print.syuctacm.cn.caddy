@@ -1,0 +1,28 @@
+print.syuctacm.cn {
+    root * /srv/syuct-print/current/dist/site
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+        Strict-Transport-Security "max-age=15552000"
+        -Server
+    }
+    @root path / /index.html
+    header @root Cache-Control "no-cache, must-revalidate"
+    @assets path /lib/*
+    header @assets Cache-Control "private, max-age=1800, must-revalidate"
+    handle /api/* {
+        request_body {
+            max_size 84MB
+        }
+        reverse_proxy 127.0.0.1:18630 {
+            header_up X-Print-Peer {remote_host}
+            header_up -X-Forwarded-Host
+        }
+    }
+    handle {
+        file_server
+    }
+}

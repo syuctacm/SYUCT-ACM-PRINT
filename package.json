@@ -1,0 +1,27 @@
+{
+  "name": "syuct-acm-print",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "SYUCT-ACM 集训队打印站、学习资料与 Windows 打印端",
+  "scripts": {
+    "build": "node build.mjs",
+    "site": "node build.mjs --site",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --experimental-test-coverage --test-coverage-include=src/core.ts --test-coverage-include=src/library-core.ts --test-coverage-include=src/scale.ts --test-coverage-include=src/office*.ts --test-coverage-branches=80 --test tests/*.test.mjs",
+    "preview": "node preview.mjs",
+    "test:browser": "node tests/flows.mjs",
+    "test:site": "node tests/site.mjs",
+    "screenshots": "node tests/render.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide": "1.96.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "playwright-core": "1.66.1",
+    "reamkit": "1.40.1",
+    "typescript": "5.9.3"
+  }
+}
