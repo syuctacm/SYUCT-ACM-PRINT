@@ -295,17 +295,6 @@ def test_qr(scale: float) -> None:
         wizard.pairing_qr('../example',1)
 
 
-@pytest.fixture(scope='module')
-def ui_host() -> Iterator[tk.Tk]:
-    # Tk 只能有一个主解释器。每个用例使用独立的子窗口及状态。
-    app=tk.Tk()
-    app.withdraw()
-    try:
-        yield app
-    finally:
-        app.destroy()
-
-
 @contextmanager
 def hidden(host: tk.Tk) -> Iterator[wizard.Wizard]:
     root=tk.Toplevel(host)

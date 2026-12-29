@@ -18,7 +18,7 @@ from printer.client import Client, StationError
 from printer.updater import Updater
 from server import channel
 from server.channel import CURRENT, MANIFEST, PRODUCT, Release
-from test_client import P, P2, agent, hidden, ui_host
+from test_client import P, P2, agent, hidden
 
 NEXT = '1.3.1'
 PACKAGE = b'non-executable fixture'
